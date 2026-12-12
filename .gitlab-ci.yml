@@ -1,17 +1,19 @@
-stages: [test]
+# CI/CD from the shared ecolab templates (ecolab/ci-templates): the tests,
+# then the image of the root Dockerfile, pushed to registry.irananalytics.ir/public/irannews.
+# Deployment is manual: the "deploy" job of a main pipeline marks that image
+# as live, and the public server runs it at https://gerandoronline.ir/ within a
+# minute (infra role exit_apps).
+include:
+  - project: ecolab/ci-templates
+    ref: v8
+    file: [public-app.yml, node-tests.yml, python-tests.yml]
 
-web-build:
-  stage: test
-  image: node:24.22.2-bookworm-slim
-  script:
-    - npm ci
-    - npm run build
-  artifacts:
-    paths: [web/dist/]
-
-api-tests:
-  stage: test
-  image: python:3.13.15-slim-bookworm
-  script:
-    - python -m pip install -r requirements.lock
-    - python -B -m pytest -q api/tests
+variables:
+  # The Dockerfile's base images, so the tests run on what ships.
+  NODE_VERSION: "24.22.2-bookworm-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9"
+  # Type check and build of the web app.
+  NODE_TEST_COMMAND: "npm run build"
+  PYTHON_VERSION: "3.13.15-slim-bookworm@sha256:3e2de9c40ca4e3d73240059f9d48baff27908f10293e985a2f382a0378e6df4a"
+  PYTHON_INSTALL: "python -m pip install -r requirements.lock"
+  # The API tests run offline (conftest.py sets NEWSREADER_OFFLINE).
+  PYTHON_TEST_COMMAND: "python -B -m pytest -q api/tests"
