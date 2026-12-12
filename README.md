@@ -55,3 +55,15 @@ For deployment, run the build and serve it with the Uvicorn command above. Set `
 Use `NEWSREADER_OFFLINE=1` to browse an existing archive without fetching. The source registry is `api/newsreader/config/news.yaml`. Optional settings include `NEWSREADER_SOURCES_FILE`, `NEWSREADER_SCHEDULE_ENABLED`, `NEWSREADER_REFRESH_SECONDS`, `NEWSREADER_WORKERS`, `NEWSREADER_ENRICHMENT_WORKERS`, `NEWSREADER_HTTP_TIMEOUT`, `NEWSREADER_COLLECTION_HOURS`, `NEWSREADER_MAX_REPORTS_PER_SOURCE`, and `NEWSREADER_ARCHIVE_MAX_BYTES`.
 
 The reader and its assets were extracted from oneI's `news/` module. Vazirmatn's font license is bundled with the font.
+
+## Production (ecolab)
+
+CI (`.gitlab-ci.yml`, the shared ecolab/ci-templates) runs the web build and
+the API tests on the public server's runner, then builds the root
+`Dockerfile` into `registry.irananalytics.ir/public/irannews`. The image holds
+the API and the built web app, runs one Uvicorn worker as UID 1000 on port
+8011 and keeps its data in `/data`. The pipeline's manual **deploy** job on
+`main` releases it to `https://gerandoronline.ir` (infra role `exit_apps`),
+which sets `NEWSREADER_ADMIN_USER`, `NEWSREADER_ADMIN_PASSWORD` and
+`NEWSREADER_SECURE_COOKIE=1` and keeps `/data` on the server.
+
