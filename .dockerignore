@@ -1,0 +1,15 @@
+.git
+.gitlab-ci.yml
+.env
+.env.*
+.venv
+.local
+data
+node_modules
+**/node_modules
+web/dist
+**/__pycache__
+**/.pytest_cache
+*.sqlite
+*.sqlite-*
+reports.archive
