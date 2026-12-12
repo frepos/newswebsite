@@ -1,0 +1,79 @@
+/* Generated using AppDeploy UI skill */
+.nr-dialog.nr-collection-dialog{width:min(calc(100% - 24px),760px);max-height:min(90dvh,900px);border-radius:22px}
+.nr-dialog.nr-collection-dialog>header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding-inline:22px;gap:8px}
+.nr-collection-dialog>header .icon-btn{justify-self:end}
+.nr-fetch-action.btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;border-radius:999px;padding-inline:16px;font-size:.8rem}
+.nr-workflow{
+  --flow-green:color-mix(in srgb,var(--ok) 51%,var(--ink-2));
+  --flow-blue:var(--accent);
+  --flow-paper:color-mix(in srgb,var(--surface) 93%,var(--accent-soft));
+  container-type:inline-size;padding:20px;background:var(--surface);
+}
+.nr-workflow-jump{color:var(--accent);font-size:.76rem;min-height:32px;text-decoration:underline;text-underline-offset:4px}
+.nr-flow-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nr-workflow-canvas{
+  position:relative;isolation:isolate;display:grid;direction:ltr;align-items:center;justify-items:center;
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:
+    "check_capture check_capture" "fetch fetch" "catalogue capture" "import import"
+    "order order" "group group" "update update" "enrichment commit";
+  gap:30px 18px;padding:22px clamp(8px,4%,32px);border:1px solid var(--line);border-radius:18px;background-color:var(--flow-paper);
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--ink-3) 14%,transparent) .7px,transparent 1px);background-size:18px 18px;
+}
+.nr-flow-node[data-flow-node=fetch]{width:min(100%,210px)}
+.nr-flow-node[data-flow-node=fetch]:has(.nr-flow-sources){width:min(88%,360px)}
+.nr-workflow-canvas:not(:has([data-flow-node=fetch])){grid-template-areas:
+  "check_capture check_capture" "catalogue capture" "import import" "order order" "group group" "update update" "enrichment commit"}
+.nr-workflow-edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nr-flow-edge,.nr-flow-marker{--wire:color-mix(in srgb,var(--ink-3) 50%,var(--surface))}
+.nr-flow-edge.running,.nr-flow-marker.running{--wire:var(--flow-blue)}
+.nr-flow-edge.done,.nr-flow-marker.done{--wire:color-mix(in srgb,var(--flow-green) 75%,var(--surface))}
+.nr-flow-edge.warn,.nr-flow-marker.warn{--wire:var(--warn)}
+.nr-flow-edge.error,.nr-flow-marker.error{--wire:var(--hot)}
+.nr-flow-line,.nr-flow-pulse{fill:none;stroke:var(--wire);stroke-linecap:round;stroke-width:1.6}
+.nr-flow-marker{fill:var(--wire)}
+.nr-flow-edge.running .nr-flow-line{stroke:color-mix(in srgb,var(--wire) 45%,var(--surface))}
+.nr-flow-pulse{stroke-width:2.7;stroke-dasharray:3 10;animation:nr-flow-travel 850ms linear infinite}
+@keyframes nr-flow-travel{to{stroke-dashoffset:-26}}
+.nr-flow-node{position:relative;width:min(100%,172px);min-width:0;direction:rtl}
+.nr-flow-node[data-flow-node=update]{width:min(100%,226px)}
+.nr-flow-node:is([data-flow-node=commit],[data-flow-node=enrichment]){margin-top:24px;align-self:start}
+.nr-flow-toggle{
+  position:relative;display:grid;align-content:center;justify-items:center;gap:5px;width:100%;min-height:64px;
+  padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink-2);
+  box-shadow:0 3px 8px rgb(22 37 52 / .07);
+}
+.nr-flow-node[data-flow-node=fetch] .nr-flow-toggle{padding:10px 16px;border-radius:26px}
+.nr-flow-toggle strong{font-size:.82rem;line-height:1.55;font-weight:650;color:var(--ink);text-wrap:balance}
+.nr-flow-node.running strong{color:inherit}
+.nr-flow-sources{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;width:100%;margin-top:3px;font-size:.73rem;line-height:1.7;direction:ltr}
+.nr-flow-sources bdi{overflow-wrap:anywhere;max-width:100%}
+.nr-flow-sources bdi:not(:last-child)::after{content:' ·';opacity:.65}
+.nr-flow-node.done .nr-flow-toggle{color:var(--flow-green);border-color:color-mix(in srgb,var(--flow-green) 40%,var(--surface));background:color-mix(in srgb,var(--flow-green) 6%,var(--surface))}
+.nr-flow-toggle i{position:absolute;right:7px;bottom:2px;display:grid;place-items:center;width:16px;height:16px;border:2px solid var(--flow-paper);border-radius:50%;background:var(--flow-green);color:var(--surface);font-size:10px;font-style:normal}
+.nr-flow-node.running .nr-flow-toggle{border-color:var(--accent);color:var(--accent-ink);background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.nr-flow-node.warn .nr-flow-toggle{color:var(--warn);border-color:var(--warn)}
+.nr-flow-node.error .nr-flow-toggle{color:var(--hot);border-color:var(--hot)}
+.nr-flow-node.warn i{background:var(--warn)}
+.nr-flow-node.error i{background:var(--hot)}
+.nr-flow-node.reference .nr-flow-toggle{border-style:dashed}
+.nr-flow-toggle:hover,.nr-flow-toggle[aria-expanded=true]{outline:1px solid currentColor;outline-offset:3px}
+.nr-flow-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.nr-flow-node:has(.nr-flow-detail){z-index:2}
+.nr-flow-detail{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(252px,70cqw);padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-2);box-shadow:var(--shadow);font-size:.78rem;line-height:1.65;text-align:start}
+.nr-flow-detail::before{content:'';position:absolute;inset-inline:0;bottom:100%;height:9px}
+.nr-flow-node:is([data-flow-node=update],[data-flow-node=enrichment],[data-flow-node=commit]) .nr-flow-detail::before{bottom:auto;top:100%}
+.nr-flow-detail strong{color:var(--ink)}
+.nr-flow-detail p{margin:3px 0 0}
+.nr-flow-node:is(.reference,[data-flow-node=enrichment]) .nr-flow-detail{left:0;transform:none}
+.nr-flow-node:is([data-flow-node=capture],[data-flow-node=commit]) .nr-flow-detail{left:auto;right:0;transform:none}
+.nr-flow-node:is([data-flow-node=update],[data-flow-node=enrichment],[data-flow-node=commit]) .nr-flow-detail{top:auto;bottom:calc(100% + 8px)}
+@container(max-width:520px){
+  .nr-workflow-canvas{gap:26px 18px;padding:18px 12px}
+  .nr-flow-toggle{padding-inline:7px}
+}
+@media(max-width:540px){
+  .nr-workflow{padding:14px 10px}
+  .nr-dialog.nr-collection-dialog>header{padding-inline:14px}
+  .nr-fetch-action.btn{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){.nr-flow-pulse{animation:none}}

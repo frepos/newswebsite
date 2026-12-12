@@ -1,0 +1,30 @@
+{
+  "name": "irannews",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "dev": "vite web",
+    "typecheck": "tsc --project web/tsconfig.json",
+    "build": "npm run typecheck && vite build web"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.108.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "7.18.6"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vite-plugin-pwa": "0.21.2"
+  },
+  "overrides": {
+    "glob": "14.0.2",
+    "minimatch": "11.0.1"
+  }
+}

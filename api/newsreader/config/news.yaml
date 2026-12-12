@@ -1,0 +1,142 @@
+# news-v3 source & lens configuration. Edit here; nothing in this file is exposed in the UI as a setting.
+# lens.terms: the fixed 'Iran lens' used by the Home tab (matched as whole words, case-insensitive).
+# my_sources: the default outlets of the 'my sources' view (each user can change their own selection in the app).
+# sources: the wider set of reliable outlets (kind: rss | gnews); desk is an optional category hint.
+lens:
+  name: Iran
+  terms: [Iran, Iranian, Iranians, Tehran, IRGC, Strait of Hormuz, Persian Gulf]
+schedule: {enabled: true, every_seconds: 60, window_hours: 72}
+tiers: {major: 1.0, regional: 1.0, official: 1.2, specialist: 0.8, state: 0.6}
+trend_markets: [US, GB, IN, AU]
+aliases: {BBC: BBC News, NYT: The New York Times, The Times of India: Times of India, The Washington Post: Washington Post, WSJ: Wall Street Journal, Bloomberg.com: Bloomberg, AP News: Associated Press,
+  ABC News & Headlines – Australian Broadcasting Corporation: ABC Australia, POLITICO.eu: Politico Europe}
+# Verified publisher domains for image lookup outside the default selected outlets.
+picture_sources:
+- {name: WBFF, domain: foxbaltimore.com, aliases: [WBFF Fox45]}
+known_outlets: {Reuters: major, Associated Press: major, AFP: major, Bloomberg: major, Financial Times: major, Washington Post: major, Wall Street Journal: major}
+my_sources:
+- id: bloomberg
+  paywall: true
+  name: Bloomberg
+  domain: bloomberg.com
+  strategy: auto
+  aliases: [Bloomberg.com]
+  feeds: ['https://feeds.bloomberg.com/markets/news.rss', 'https://feeds.bloomberg.com/politics/news.rss']
+- id: economist
+  paywall: true
+  name: The Economist
+  domain: economist.com
+  strategy: auto
+  aliases: [Economist]
+  feeds: ['https://www.economist.com/finance-and-economics/rss.xml', 'https://www.economist.com/business/rss.xml', 'https://www.economist.com/the-world-this-week/rss.xml']
+- id: ft
+  paywall: true
+  name: Financial Times
+  domain: ft.com
+  strategy: auto
+  aliases: [FT]
+  feeds: ['https://www.ft.com/rss/home']
+- id: cnbc
+  name: CNBC
+  domain: cnbc.com
+  strategy: auto
+  aliases: []
+  feeds: ['https://www.cnbc.com/id/100003114/device/rss/rss.html', 'https://www.cnbc.com/id/10000664/device/rss/rss.html']
+- id: reuters
+  name: Reuters
+  domain: reuters.com
+  strategy: gnews
+  aliases: []
+  feeds: []
+- id: wsj
+  paywall: true
+  name: Wall Street Journal
+  domain: wsj.com
+  strategy: auto
+  aliases: [WSJ, The Wall Street Journal]
+  feeds: ['https://feeds.a.dj.com/rss/RSSMarketsMain.xml', 'https://feeds.a.dj.com/rss/RSSWorldNews.xml']
+- id: asharq
+  name: Asharq Business
+  domain: asharqbusiness.com
+  strategy: auto
+  aliases: [Asharq Business with Bloomberg]
+  feeds: []
+- id: ap
+  name: Associated Press
+  domain: apnews.com
+  strategy: gnews
+  aliases: [AP News, AP]
+  feeds: []
+- id: bbc
+  name: BBC News
+  domain: bbc.com
+  strategy: auto
+  aliases: [BBC]
+  feeds: ['https://feeds.bbci.co.uk/news/business/rss.xml', 'https://feeds.bbci.co.uk/news/world/rss.xml']
+- id: cnn
+  name: CNN
+  domain: cnn.com
+  strategy: gnews
+  aliases: []
+  feeds: []
+- id: foxbusiness
+  name: Fox Business
+  domain: foxbusiness.com
+  strategy: auto
+  aliases: []
+  feeds: ['https://moxie.foxbusiness.com/google-publisher/latest.xml']
+- id: nikkei
+  paywall: true
+  name: Nikkei Asia
+  domain: asia.nikkei.com
+  strategy: auto
+  aliases: [Nikkei]
+  feeds: ['https://asia.nikkei.com/rss/feed/nar']
+- id: forbes
+  name: Forbes
+  domain: forbes.com
+  strategy: auto
+  aliases: []
+  feeds: ['https://www.forbes.com/business/feed/', 'https://www.forbes.com/real-time/feed2/']
+sources:
+- {id: bbc-news, name: BBC News, kind: rss, tier: major, desk: '', url: 'http://feeds.bbci.co.uk/news/world/rss.xml'}
+- {id: the-guardian, name: The Guardian, kind: rss, tier: major, desk: '', url: 'https://www.theguardian.com/world/rss'}
+- {id: al-jazeera, name: Al Jazeera, kind: rss, tier: major, desk: '', url: 'https://www.aljazeera.com/xml/rss/all.xml'}
+- {id: npr, name: NPR, kind: rss, tier: major, desk: '', url: 'https://feeds.npr.org/1004/rss.xml'}
+- {id: dw, name: DW, kind: rss, tier: major, desk: '', url: 'https://rss.dw.com/rdf/rss-en-all'}
+- {id: france-24, name: France 24, kind: rss, tier: major, desk: '', url: 'https://www.france24.com/en/rss'}
+- {id: nyt, name: The New York Times, kind: rss, tier: major, desk: '', url: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml'}
+- {id: cnn, name: CNN, kind: rss, tier: major, desk: '', url: 'http://rss.cnn.com/rss/edition_world.rss'}
+- {id: sky-news, name: Sky News, kind: rss, tier: major, desk: '', url: 'https://feeds.skynews.com/feeds/rss/world.xml'}
+- {id: euronews, name: Euronews, kind: rss, tier: major, desk: '', url: 'https://www.euronews.com/rss?format=mrss'}
+- {id: abc-australia, name: ABC Australia, kind: rss, tier: regional, desk: '', url: 'https://www.abc.net.au/news/feed/2942460/rss.xml'}
+- {id: times-of-india, name: Times of India, kind: rss, tier: regional, desk: '', url: 'https://timesofindia.indiatimes.com/rssfeeds/296589292.cms'}
+- {id: the-hindu, name: The Hindu, kind: rss, tier: regional, desk: '', url: 'https://www.thehindu.com/news/international/feeder/default.rss'}
+- {id: japan-times, name: Japan Times, kind: rss, tier: regional, desk: '', url: 'https://www.japantimes.co.jp/feed/'}
+- {id: scmp, name: SCMP, kind: rss, tier: regional, desk: '', url: 'https://www.scmp.com/rss/91/feed'}
+- {id: straits-times, name: Straits Times, kind: rss, tier: regional, desk: '', url: 'https://www.straitstimes.com/news/world/rss.xml'}
+- {id: africanews, name: Africanews, kind: rss, tier: regional, desk: '', url: 'https://www.africanews.com/feed/rss'}
+- {id: middle-east-eye, name: Middle East Eye, kind: rss, tier: regional, desk: '', url: 'https://www.middleeasteye.net/rss'}
+- {id: times-of-israel, name: Times of Israel, kind: rss, tier: regional, desk: '', url: 'https://www.timesofisrael.com/feed/'}
+- {id: dawn, name: Dawn, kind: rss, tier: regional, desk: '', url: 'https://www.dawn.com/feeds/home'}
+- {id: tass, name: TASS, kind: rss, tier: state, desk: '', url: 'https://tass.com/rss/v2.xml'}
+- {id: xinhua, name: Xinhua, kind: rss, tier: state, desk: '', url: 'http://www.xinhuanet.com/english/rss/worldrss.xml'}
+- {id: un-news, name: UN News, kind: rss, tier: official, desk: '', url: 'https://news.un.org/feed/subscribe/en/news/all/rss.xml'}
+- {id: who-health, name: WHO, kind: rss, tier: official, desk: Health, url: 'https://www.who.int/rss-feeds/news-english.xml'}
+- {id: bbc-news-economy, name: BBC News, kind: rss, tier: major, desk: Economy, url: 'http://feeds.bbci.co.uk/news/business/rss.xml'}
+- {id: the-guardian-economy, name: The Guardian, kind: rss, tier: major, desk: Economy, url: 'https://www.theguardian.com/business/rss'}
+- {id: cnbc-economy, name: CNBC, kind: rss, tier: specialist, desk: Economy, url: 'https://www.cnbc.com/id/100003114/device/rss/rss.html'}
+- {id: bbc-news-tech, name: BBC News, kind: rss, tier: major, desk: Tech, url: 'http://feeds.bbci.co.uk/news/technology/rss.xml'}
+- {id: ars-technica-tech, name: Ars Technica, kind: rss, tier: specialist, desk: Tech, url: 'http://feeds.arstechnica.com/arstechnica/index'}
+- {id: the-guardian-climate-science, name: The Guardian, kind: rss, tier: major, desk: Climate & Science, url: 'https://www.theguardian.com/environment/rss'}
+- {id: bbc-news-sports, name: BBC News, kind: rss, tier: major, desk: Sports, url: 'http://feeds.bbci.co.uk/sport/rss.xml'}
+- {id: google-news-us, name: Google News, kind: gnews, tier: major, desk: '', url: 'https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en'}
+- {id: google-news-gb, name: Google News, kind: gnews, tier: major, desk: '', url: 'https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-GB&gl=GB&ceid=GB:en'}
+- {id: google-news-in, name: Google News, kind: gnews, tier: major, desk: '', url: 'https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-IN&gl=IN&ceid=IN:en'}
+- {id: google-news-au, name: Google News, kind: gnews, tier: major, desk: '', url: 'https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-AU&gl=AU&ceid=AU:en'}
+- {id: google-news-politics-us, name: Google News, kind: gnews, tier: major, desk: Politics, url: 'https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en'}
+- {id: google-news-economy-us, name: Google News, kind: gnews, tier: major, desk: Economy, url: 'https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en'}
+- {id: google-news-tech-us, name: Google News, kind: gnews, tier: major, desk: Tech, url: 'https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en'}
+- {id: google-news-climate-science-us, name: Google News, kind: gnews, tier: major, desk: Climate & Science, url: 'https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en'}
+- {id: google-news-health-us, name: Google News, kind: gnews, tier: major, desk: Health, url: 'https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-US&gl=US&ceid=US:en'}
+- {id: google-news-sports-gb, name: Google News, kind: gnews, tier: major, desk: Sports, url: 'https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-GB&gl=GB&ceid=GB:en'}

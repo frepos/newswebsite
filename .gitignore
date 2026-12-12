@@ -1,0 +1,14 @@
+/.env
+/.env.*
+!/.env.example
+/.venv/
+/data/
+/.local/
+/node_modules/
+/web/dist/
+/web/node_modules/
+__pycache__/
+.pytest_cache/
+*.sqlite
+*.sqlite-*
+reports.archive/

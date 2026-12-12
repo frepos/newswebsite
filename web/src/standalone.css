@@ -1,0 +1,30 @@
+.login {
+  min-height: 100dvh;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 0, var(--accent-soft), transparent 70%), var(--bg);
+}
+.login form {
+  width: 100%;
+  max-width: 400px;
+  display: grid;
+  gap: 16px;
+  padding: clamp(20px, 7vw, 32px);
+  border: 1px solid var(--line);
+}
+.login h1 { margin: 0 0 4px; font-size: 1.35rem; }
+.login p { margin: 0; }
+.field { display: grid; gap: 7px; color: var(--ink-2); font-size: .86em; }
+.field input {
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.remember { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.remember input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.err { color: var(--hot); }
+.session-status { margin: 0; padding: 36px 20px; text-align: center; color: var(--ink-2); }
