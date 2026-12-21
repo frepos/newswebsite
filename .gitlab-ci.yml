@@ -1,14 +1,15 @@
-# CI/CD from the shared ecolab templates (ecolab/ci-templates): the tests,
+# CI/CD from the shared ecolab templates (ecolab/infra/ci-templates): the tests,
 # then the image of the root Dockerfile, pushed to registry.irananalytics.ir/public/irannews.
-# Deployment is manual: the "deploy" job of a main pipeline marks that image
+# Production deployment is manual: the "deploy" job of a main pipeline marks that image
 # as live, and the public server runs it at https://gerandoronline.ir/ within a
 # minute (infra role exit_apps).
 include:
-  - project: ecolab/ci-templates
-    ref: v8
-    file: [public-app.yml, node-tests.yml, python-tests.yml]
+  - project: ecolab/infra/ci-templates
+    ref: v9
+    file: [public-stage.yml, node-tests.yml, python-tests.yml]
 
 variables:
+  STAGE_URL: https://stage.gerandoronline.ir
   # The Dockerfile's base images, so the tests run on what ships.
   NODE_VERSION: "24.22.2-bookworm-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9"
   # Type check and build of the web app.
